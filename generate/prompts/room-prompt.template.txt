@@ -1,0 +1,67 @@
+ROOM PROMPT TEMPLATE
+====================
+
+Use this as the formula when adding a new entry to ROOM_DESC in
+generate.py. The richer + more architecturally specific your prompt,
+the more your painting will read as YOUR room rather than a generic
+"living room".
+
+Each ROOM_DESC entry has six implicit slots, in this order:
+
+1. WHAT it is + TIME OF DAY
+2. VIEWPOINT (where the camera is, where it's looking)
+3. DOMINANT FURNITURE PIECE (the largest, most distinctive thing)
+4. SECONDARY ELEMENTS (other furniture, art, fixtures)
+5. LIGHT SOURCE (where the light comes from, what colour, what mood)
+6. PALETTE (a tight 5-6-element palette list — colours that recur)
+
+Keep individual sentences clauses short and packed. Don't worry about
+poetic flow — the model is a literalist; specificity beats prose.
+
+Example, annotated:
+
+    "An English ground-floor library/dining room in low evening
+                  ↑ what                              ↑ time of day
+     light, viewed from the back wall toward a doorway opening into
+                                ↑ viewpoint
+     the bright kitchen beyond. Centre of the room: a round mid-
+     century light-oak Ercol-style dining table on three tapered
+     legs, surrounded by four matching spindle-back chairs with dark
+                                ↑ dominant furniture piece (rich detail)
+     grey button-cushion seats. Ceiling centre: an ornate white
+     plaster ceiling rose with a sculptural orange-and-cream lattice
+     drum pendant hanging from it, casting a warm glow. Left wall,
+     foreground corner: an iconic black leather hand-shaped armchair
+                                                ↑ secondary element (specific)
+     [...] Beside it, a dark-wood mid-century sideboard topped with
+     a small stack of books and a single framed photograph. Right
+     wall: a single large moody framed painting (a dark figurative
+     work, deep greens and shadow) and a brass floor lamp with a
+     cream shade. Centre back: a tall doorway into the kitchen,
+     sunlight bleeding through. Floor: wide-plank grey-brown wood-
+                                                            ↑ light direction
+     look. Limited palette — light oak table, dark grey upholstery,
+                             ↑ palette (anchored — every word matters)
+     black leather (hand chair), warm amber pendant, paper cream
+     walls, deep-green painting accent. "
+
+Style notes:
+- "English ground-floor X" / "an upstairs Y" anchors the architecture
+  to a recognisable type — particularly useful in the first sentence
+- "Centre of the room" / "Left wall" / "Right wall" / "Far wall" —
+  spatial positioning is essential; the model gets lost without it
+- ONE iconic piece per room is the anchor (the L-shaped sofa, the
+  hand-shaped armchair, the round table)
+- Light source is usually one of: skylight, side window with slatted
+  blinds (Hopper effect), pendant + table lamp, doorway from another
+  room. Single dominant source is more legible than ambient
+- "Limited palette — X, Y, Z" at the end keeps the painting cohesive
+
+The PROMPTS dict (per-variant scene actions) is much shorter — just
+"who's doing what in the room shown in reference image 3". The heavy
+lifting is in ROOM_DESC.
+
+Reference: the haroldathome studio's six rooms (living-room, kitchen,
+bedroom, hallway, library, office) each have a ~150-word ROOM_DESC.
+The 17-painting set was generated against those across about ~30 minutes
+on parallel workers.

@@ -1,0 +1,23 @@
+# NEVER commit
+.env
+generate/.env
+generate/refs/                  # YOUR reference photos stay local
+viewer/viewer-config.js         # YOUR HA token + entity names
+
+# Local build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local notes
+NOTES.md
+TODO.md

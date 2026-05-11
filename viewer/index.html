@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emanations — Here</title>
+  <style>
+    /* Base host styles. The stage overlay (CSS injected by stage.js itself)
+       takes care of the painting layout. */
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: #0a0b0d;
+      color: rgba(232, 225, 212, 0.88);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- The stage layer is injected by stage.js into <body>. No DOM scaffolding
+       required here — keep the page minimal. -->
+
+  <!-- Optional: load Cormorant Garamond for the chip / label typography.
+       Comment out if you want to keep the page fully offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <!-- viewer-config.js sets window.EMANATIONS_CONFIG (gitignored —
+       see ../viewer/viewer-config.example.js for the template). -->
+  <script src="viewer-config.js"></script>
+
+  <!-- The renderer itself. Reads window.EMANATIONS_CONFIG, subscribes to
+       HA WebSocket, swaps painting per (room, who's home) state. -->
+  <script src="stage.js"></script>
+</body>
+</html>
